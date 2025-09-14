@@ -1,0 +1,117 @@
+@model CarRentalSystem.Models.ViewModels.BookingViewModel
+@{
+    ViewData["Title"] = "Book Car";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h2>Book Car</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index")">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Cars")">Available Cars</a></li>
+                <li class="breadcrumb-item active">Book Car</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+<a href="~/Views/Account/user.cshtml"target="_blank">porpil </a>
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Booking Details</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="BookCar" method="post" onsubmit="return validateDates()">
+                    <input asp-for="CarID" type="hidden" />
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Selected Car</label>
+                        <div class="form-control-plaintext">
+                            <strong>@Model.CarName @Model.CarModel</strong>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="PickupDate" class="form-label"></label>
+                                <input asp-for="PickupDate" class="form-control" type="date" onchange="calculateCost()" />
+                                <span asp-validation-for="PickupDate" class="text-danger"></span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label asp-for="ReturnDate" class="form-label"></label>
+                                <input asp-for="ReturnDate" class="form-control" type="date" onchange="calculateCost()" />
+                                <span asp-validation-for="ReturnDate" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Daily Rate</label>
+                        <div class="form-control-plaintext">$@Model.DailyRate.ToString("F2") per day</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Total Cost</label>
+                        <div class="form-control-plaintext fw-bold text-success fs-5" id="totalCost">
+                            $0.00
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Confirm Booking
+                        </button>
+                        <a href="@Url.Action("Cars")" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-header">
+                <h5>Car Details</h5>
+            </div>
+            <div class="card-body">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl" alt="@Model.CarName" class="img-fluid rounded mb-3">
+                }
+                else
+                {
+                    <div class="bg-light d-flex align-items-center justify-content-center rounded mb-3" style="height: 150px;">
+                        <i class="bi bi-car-front text-muted" style="font-size: 3rem;"></i>
+                    </div>
+                }
+                
+                <h6>@Model.CarName</h6>
+                <p class="text-muted">@Model.CarModel</p>
+                
+                <div class="alert alert-info">
+                    <small>
+                        <strong>Booking Policy:</strong><br>
+                        • Minimum 1-day rental<br>
+                        • Pickup date must be today or later<br>
+                        • Return date must be after pickup date
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Initialize cost calculation on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        calculateCost();
+    });
+</script>

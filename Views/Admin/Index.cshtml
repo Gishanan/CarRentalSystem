@@ -1,0 +1,86 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container-fluid">
+    <div class="row mt-4 mb-3">
+        <div class="col-12">
+            <h2 class="mb-1">Admin Dashboard</h2>
+            <p class="lead text-muted">Welcome to the Car Rental System Administration Panel</p>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-white bg-primary shadow">
+                <div class="card-header">
+                    <h5><i class="bi bi-car-front"></i> Total Cars</h5>
+                </div>
+                <div class="card-body">
+                    <h2>@ViewBag.TotalCars</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-success shadow">
+                <div class="card-header">
+                    <h5><i class="bi bi-check-circle"></i> Available Cars</h5>
+                </div>
+                <div class="card-body">
+                    <h2>@ViewBag.AvailableCars</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-white bg-info shadow">
+                <div class="card-header">
+                    <h5><i class="bi bi-calendar-check"></i> Total Bookings</h5>
+                </div>
+                <div class="card-body">
+                    <h2>@ViewBag.TotalBookings</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions Panel -->
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Quick Actions</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-grid gap-3">
+                        <a href="@Url.Action("Cars", "Admin")" class="btn btn-outline-primary">
+                            <i class="bi bi-car-front"></i> Manage Cars
+                        </a>
+                        <a href="@Url.Action("AddCar", "Admin")" class="btn btn-outline-success">
+                            <i class="bi bi-plus-circle"></i> Add New Car
+                        </a>
+                        <a href="@Url.Action("Bookings", "Admin")" class="btn btn-outline-info">
+                            <i class="bi bi-calendar-check"></i> View All Bookings
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logout Section -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0">Account Management</h5>
+                </div>
+                <div class="card-body">
+                    <form asp-controller="Account" asp-action="Logout" method="post">
+                        <button type="submit" class="btn btn-danger w-100">
+                            <i class="bi bi-box-arrow-right"></i> Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

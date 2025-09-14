@@ -1,0 +1,68 @@
+@{
+    ViewData["Title"] = "Customer Dashboard";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h2>Customer Dashboard</h2>
+        <p class="lead">Welcome back, @ViewBag.Username!</p>
+        <a href="user.cshtml" target="_blank">porpil </a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-primary text-white">
+                <h5><i class="bi bi-car-front"></i> Browse Cars</h5>
+            </div>
+            <div class="card-body">
+                <p>View all available cars and find the perfect vehicle for your needs.</p>
+                <a href="@Url.Action("Cars")" class="btn btn-primary">
+                    <i class="bi bi-search"></i> Browse Available Cars
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-success text-white">
+                <h5><i class="bi bi-calendar-check"></i> My Bookings</h5>
+            </div>
+            <div class="card-body">
+                <p>View your booking history and manage your current reservations.</p>
+                <a href="@Url.Action("MyBookings")" class="btn btn-success">
+                    <i class="bi bi-list-ul"></i> View My Bookings
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-header bg-info text-white">
+                <h5><i class="bi bi-info-circle"></i> Rental Info</h5>
+            </div>
+            <div class="card-body">
+                <p><strong>Daily Rate:</strong> $50.00 per day</p>
+                <p><strong>Minimum Rental:</strong> 1 day</p>
+                <p><strong>Booking Policy:</strong> Advance booking required</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-12">
+        <div class="alert alert-info">
+            <h6><i class="bi bi-info-circle"></i> How to Book:</h6>
+            <ol class="mb-0">
+                <li>Browse available cars</li>
+                <li>Select your preferred vehicle</li>
+                <li>Choose pickup and return dates</li>
+                <li>Confirm your booking</li>
+            </ol>
+        </div>
+    </div>
+</div>

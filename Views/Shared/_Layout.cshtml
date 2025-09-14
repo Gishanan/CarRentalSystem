@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Car Rental System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="#">Car Rental System</a>
+                <div class="navbar-nav ms-auto">
+                    @if (Context.Session.GetString("Username") != null)
+                    {
+                        <span class="navbar-text me-3">
+                            Welcome, @Context.Session.GetString("Username")
+                            (@Context.Session.GetString("Role"))
+                        </span>
+                        <a class="nav-link" href="@Url.Action("Logout", "Account")">Logout</a>
+                    }
+                    else
+                    {
+                        <a class="nav-link" href="@Url.Action("Login", "Account")">Login</a>
+                    }
+                </div> 
+               @*  <div class="navber-collapse collapse d-sm-inline-flex justify -content-between">
+                 <ul class=" = navbar-brand asp
+ *@
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container mt-4">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                @TempData["SuccessMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                @TempData["ErrorMessage"]
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        }
+
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <script>
+        // Client-side date validation
+        function validateDates() {
+            const pickupDate = new Date(document.getElementById('PickupDate').value);
+            const returnDate = new Date(document.getElementById('ReturnDate').value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            if (pickupDate < today) {
+                alert('Pickup date must be today or later.');
+                return false;
+            }
+
+            if (returnDate <= pickupDate) {
+                alert('Return date must be after pickup date.');
+                return false;
+            }
+
+            return true;
+        }
+
+        // Calculate total cost
+        function calculateCost() {
+            const pickupDate = new Date(document.getElementById('PickupDate').value);
+            const returnDate = new Date(document.getElementById('ReturnDate').value);
+            const dailyRate = 50;
+
+            if (pickupDate && returnDate && returnDate > pickupDate) {
+                const days = Math.ceil((returnDate - pickupDate) / (1000 * 60 * 60 * 24));
+                const totalCost = days * dailyRate;
+                document.getElementById('totalCost').textContent = '$' + totalCost.toFixed(2);
+            }
+        }
+    </script>
+</body>
+</html>

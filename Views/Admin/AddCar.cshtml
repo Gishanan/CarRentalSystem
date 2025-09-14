@@ -1,0 +1,69 @@
+@model CarRentalSystem.Models.Car
+@{
+    ViewData["Title"] = "Add New Car";
+}
+
+<div class="row">
+    <div class="col-12">
+        <h2>Add New Car</h2>
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="@Url.Action("Index")">Dashboard</a></li>
+                <li class="breadcrumb-item"><a href="@Url.Action("Cars")">Cars</a></li>
+                <li class="breadcrumb-item active">Add Car</li>
+            </ol>
+        </nav>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h5>Car Information</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="AddCar" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="CarName" class="form-label"></label>
+                        <input asp-for="CarName" class="form-control" placeholder="e.g., Honda Civic" />
+                        <span asp-validation-for="CarName" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="CarModel" class="form-label"></label>
+                        <input asp-for="CarModel" class="form-control" placeholder="e.g., 2024" />
+                        <span asp-validation-for="CarModel" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="ImageUrl" class="form-label"></label>
+                        <input asp-for="ImageUrl" class="form-control" placeholder="/images/Car.jpg" />
+                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                        <div class="form-text">Enter a valid image URL (optional)</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input asp-for="IsAvailable" class="form-check-input" type="checkbox" checked />
+                            <label asp-for="IsAvailable" class="form-check-label">
+                                Car is available for booking
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">
+                            <i class="bi bi-check-circle"></i> Add Car
+                        </button>
+                        <a href="@Url.Action("Cars")" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
